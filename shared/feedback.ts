@@ -1,5 +1,5 @@
-import type { ClassLevel, LanguageCode } from '../src/types/app';
-import { isValidAiAction, isValidLanguageCode, type AiAction } from './prompts';
+import type { ClassLevel, LanguageCode } from '../src/types/app.js';
+import { isValidAiAction, isValidLanguageCode, type AiAction } from './prompts.js';
 
 export const MAX_FEEDBACK_BODY_BYTES = 2048;
 

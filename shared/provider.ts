@@ -1,5 +1,5 @@
-import type { AiAction, ValidatedImageInput } from './prompts';
-import { geminiProvider } from './providers/gemini';
+import type { AiAction, ValidatedImageInput } from './prompts.js';
+import { geminiProvider } from './providers/gemini.js';
 
 export interface AiProviderGenerateParams {
   action: AiAction;

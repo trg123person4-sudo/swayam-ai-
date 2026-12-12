@@ -1,5 +1,5 @@
-import { GuardianVerifierError, resolveGuardianVerifier } from '../../shared/guardianVerification';
-import { sanitizeInlineText } from '../../shared/prompts';
+import { GuardianVerifierError, resolveGuardianVerifier } from '../../shared/guardianVerification.js';
+import { sanitizeInlineText } from '../../shared/prompts.js';
 import {
   createRateLimiter,
   enforceRateLimit,
@@ -7,13 +7,13 @@ import {
   requireJsonContentType,
   type VercelRequestLike,
   type VercelResponseLike,
-} from '../../shared/serverHttp';
+} from '../../shared/serverHttp.js';
 import {
   constantTimeEqualString,
   createServerSupabaseAdminClient,
   deleteSupabaseAuthUserById,
   sha256Hex,
-} from '../../shared/supabaseServer';
+} from '../../shared/supabaseServer.js';
 
 const MAX_CONFIRM_BODY_BYTES = 2048;
 const TOKEN_FORMAT_RE = /^[A-Za-z0-9_-]{32,128}$/;

@@ -1,4 +1,4 @@
-import type { AiAction } from './prompts';
+import type { AiAction } from './prompts.js';
 
 export const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite';
 

@@ -2,14 +2,14 @@ import {
   buildGeminiGenerationConfig,
   getGeminiGenerateContentUrl,
   resolveServerGeminiModel,
-} from '../config';
-import { GEMINI_SAFETY_SETTINGS } from '../prompts';
+} from '../config.js';
+import { GEMINI_SAFETY_SETTINGS } from '../prompts.js';
 import {
   AiProviderError,
   type AiProvider,
   type AiProviderGenerateParams,
   type AiProviderResult,
-} from '../provider';
+} from '../provider.js';
 
 const UPSTREAM_TIMEOUT_MS = 25_000;
 

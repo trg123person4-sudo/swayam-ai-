@@ -1,10 +1,10 @@
-import { resolvePositiveIntEnv, type VercelRequestLike, type VercelResponseLike } from '../../shared/serverHttp';
+import { resolvePositiveIntEnv, type VercelRequestLike, type VercelResponseLike } from '../../shared/serverHttp.js';
 import {
   constantTimeEqualString,
   createServerSupabaseAdminClient,
   deleteSupabaseAuthUserById,
   extractBearerToken,
-} from '../../shared/supabaseServer';
+} from '../../shared/supabaseServer.js';
 
 declare const process: { env: Record<string, string | undefined> };
 

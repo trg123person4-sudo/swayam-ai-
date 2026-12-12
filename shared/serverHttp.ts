@@ -481,6 +481,17 @@ export function parseJsonRequestBody(
     return null;
   }
 
+  if (ArrayBuffer.isView(rawBody)) {
+    if (rawBody.byteLength > maxBytes) {
+      res.status(413).json({
+        error: 'Request body exceeds the maximum allowed size.',
+        code: 'PAYLOAD_TOO_LARGE',
+      });
+      return null;
+    }
+    rawBody = new TextDecoder().decode(rawBody);
+  }
+
   let parsedBody: unknown;
   if (typeof rawBody === 'string') {
     if (utf8ByteLength(rawBody) > maxBytes) {

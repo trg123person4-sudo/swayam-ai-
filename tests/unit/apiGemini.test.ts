@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MAX_REQUEST_BODY_BYTES } from '../../shared/prompts';
 import {
@@ -658,5 +660,69 @@ describe('api/gemini handleGeminiRequest', () => {
     infoSpy.mockRestore();
     warnSpy.mockRestore();
     errSpy.mockRestore();
+  });
+
+  it('requires explicit .js extensions on relative imports in api/ and shared/ for Node ESM on Vercel', () => {
+    const serverFiles = [
+      'api/feedback.ts',
+      'api/gemini.ts',
+      'api/account/delete.ts',
+      'api/cron/purge-inactive.ts',
+      'api/guardian/confirm.ts',
+      'api/guardian/request.ts',
+      'shared/config.ts',
+      'shared/csp.ts',
+      'shared/email.ts',
+      'shared/feedback.ts',
+      'shared/guardianVerification.ts',
+      'shared/passwordPolicy.ts',
+      'shared/prompts.ts',
+      'shared/provider.ts',
+      'shared/safety.ts',
+      'shared/serverHttp.ts',
+      'shared/supabaseServer.ts',
+      'shared/providers/gemini.ts',
+    ];
+    const offending: string[] = [];
+    const relativeImportRe = /(?:from|import)\s+['"](\.\.?\/[^'"]+)['"]/g;
+
+    for (const relPath of serverFiles) {
+      const text = fs.readFileSync(path.join('.', relPath), 'utf8');
+      for (const match of text.matchAll(relativeImportRe)) {
+        const spec = match[1];
+        if (!spec.endsWith('.js') && !spec.endsWith('.mjs') && !spec.endsWith('.json')) {
+          offending.push(`${relPath} -> ${spec}`);
+        }
+      }
+    }
+
+    expect(offending).toEqual([]);
+  });
+
+  it('parses Uint8Array/Buffer JSON request bodies cleanly', async () => {
+    const { handleGeminiRequest } = await import('../../api/gemini');
+    const rawBytes = new TextEncoder().encode(
+      JSON.stringify({ action: 'chat', payload: { question: 'What is osmosis?', language: 'en' } })
+    );
+    const mock = createMockRes();
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            candidates: [{ content: { parts: [{ text: 'Diffusion of water across a semipermeable membrane.' }] } }],
+          }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } }
+        )
+      )
+    );
+
+    await handleGeminiRequest(
+      uniqueIpReq({ body: rawBytes }),
+      mock.res,
+      'test-key'
+    );
+    expect(mock.statusCode).toBe(200);
+    expect(mock.body?.text).toContain('Diffusion');
   });
 });

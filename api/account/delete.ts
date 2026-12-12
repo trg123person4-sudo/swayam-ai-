@@ -5,12 +5,12 @@ import {
   requireJsonContentType,
   type VercelRequestLike,
   type VercelResponseLike,
-} from '../../shared/serverHttp';
+} from '../../shared/serverHttp.js';
 import {
   _clearSupabaseServerCacheForTests,
   deleteSupabaseAuthUserById,
   verifySupabaseUserFromRequest,
-} from '../../shared/supabaseServer';
+} from '../../shared/supabaseServer.js';
 
 const MAX_DELETE_BODY_BYTES = 512;
 

@@ -3,7 +3,7 @@ import {
   MAX_FEEDBACK_BODY_BYTES,
   validateFeedbackPayload,
   type ValidatedFeedback,
-} from '../shared/feedback';
+} from '../shared/feedback.js';
 import {
   createRateLimiter,
   enforceRateLimit,
@@ -11,7 +11,7 @@ import {
   requireJsonContentType,
   type VercelRequestLike,
   type VercelResponseLike,
-} from '../shared/serverHttp';
+} from '../shared/serverHttp.js';
 
 export type { VercelRequestLike, VercelResponseLike };
 

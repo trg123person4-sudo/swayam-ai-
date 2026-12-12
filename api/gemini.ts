@@ -4,13 +4,13 @@ import {
   buildPrompt,
   isValidAiAction,
   validateAiJsonOutput,
-} from '../shared/prompts';
-import { AiProviderError, resolveAiProvider } from '../shared/provider';
+} from '../shared/prompts.js';
+import { AiProviderError, resolveAiProvider } from '../shared/provider.js';
 import {
   HELPLINES,
   buildSupportMessage,
   detectPayloadCrisis,
-} from '../shared/safety';
+} from '../shared/safety.js';
 import {
   createRateLimiter,
   enforceDailyAiCap,
@@ -21,8 +21,8 @@ import {
   resolvePositiveIntEnv,
   type VercelRequestLike,
   type VercelResponseLike,
-} from '../shared/serverHttp';
-import { verifySupabaseUserFromRequest } from '../shared/supabaseServer';
+} from '../shared/serverHttp.js';
+import { verifySupabaseUserFromRequest } from '../shared/supabaseServer.js';
 
 export type { VercelRequestLike, VercelResponseLike };
 

@@ -1,4 +1,4 @@
-import type { LanguageCode } from '../src/types/app';
+import type { LanguageCode } from '../src/types/app.js';
 
 export const MAX_QUESTION_LENGTH = 2000;
 export const MAX_HISTORY_ITEMS = 10;

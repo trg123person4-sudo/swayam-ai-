@@ -1,5 +1,5 @@
-import type { LanguageCode } from '../src/types/app';
-import type { AiAction } from './prompts';
+import type { LanguageCode } from '../src/types/app.js';
+import type { AiAction } from './prompts.js';
 
 export interface HelplineInfo {
   id: string;

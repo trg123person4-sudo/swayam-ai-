@@ -1,6 +1,6 @@
-import { EmailDeliveryError, resolveEmailSender } from '../../shared/email';
-import { GuardianVerifierError, resolveGuardianVerifier } from '../../shared/guardianVerification';
-import { OWNER_CONFIG } from '../../src/config/owner';
+import { EmailDeliveryError, resolveEmailSender } from '../../shared/email.js';
+import { GuardianVerifierError, resolveGuardianVerifier } from '../../shared/guardianVerification.js';
+import { OWNER_CONFIG } from '../../src/config/owner.js';
 import {
   createRateLimiter,
   enforceRateLimit,
@@ -10,13 +10,13 @@ import {
   requireJsonContentType,
   type VercelRequestLike,
   type VercelResponseLike,
-} from '../../shared/serverHttp';
+} from '../../shared/serverHttp.js';
 import {
   createServerSupabaseAdminClient,
   generateRandomHexToken,
   sha256Hex,
   verifySupabaseUserFromRequest,
-} from '../../shared/supabaseServer';
+} from '../../shared/supabaseServer.js';
 
 const MAX_GUARDIAN_REQUEST_BYTES = 2048;
 const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;

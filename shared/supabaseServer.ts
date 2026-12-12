@@ -1,6 +1,8 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-import type { AccountAgeBand, AccountStatus } from '../src/lib/auth';
-import { getHeader, type VercelRequestLike } from './serverHttp';
+import { getHeader, type VercelRequestLike } from './serverHttp.js';
+
+export type AccountAgeBand = '13-15' | '16-17' | '18+';
+export type AccountStatus = 'pending_guardian' | 'active' | 'suspended';
 
 declare const process: { env: Record<string, string | undefined> };
 
